@@ -1,0 +1,10 @@
+*.pdf binary
+*.sof binary
+*.pof binary
+
+*.vhd text
+*.md text
+*.py text
+*.qpf text
+*.qsf text
+*.vwf text

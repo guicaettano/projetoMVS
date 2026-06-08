@@ -1,0 +1,420 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 3016 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 46 790 Tm () Tj
+1 0 0 1 46 776 Tm (PROJETO VHDL: MAQUINA DE VENDER SALGADOS) Tj
+1 0 0 1 46 762 Tm () Tj
+1 0 0 1 46 748 Tm (1. Objetivo) Tj
+1 0 0 1 46 734 Tm () Tj
+1 0 0 1 46 720 Tm (Este trabalho implementa em VHDL uma maquina de vender salgados para a placa Altera DE1 com) Tj
+1 0 0 1 46 706 Tm (FPGA Cyclone II EP2C20F484C7. A maquina permite escolher um produto, verificar estoque,) Tj
+1 0 0 1 46 692 Tm (receber moedas, rejeitar moedas invalidas, somar o valor depositado, exibir o valor nos) Tj
+1 0 0 1 46 678 Tm (displays de 7 segmentos, permitir desistencia, devolver moedas e liberar o salgado quando o) Tj
+1 0 0 1 46 664 Tm (pagamento for suficiente.) Tj
+1 0 0 1 46 650 Tm () Tj
+1 0 0 1 46 636 Tm (Os valores monetarios foram representados em unidades de 25 centavos. Assim, R$ 0,25) Tj
+1 0 0 1 46 622 Tm (equivale a 1 unidade interna, R$ 0,50 equivale a 2 unidades e R$ 1,00 equivale a 4 unidades.) Tj
+1 0 0 1 46 608 Tm (Essa escolha simplifica a soma e a comparacao de pagamento.) Tj
+1 0 0 1 46 594 Tm () Tj
+1 0 0 1 46 580 Tm (2. Produtos e codificacao) Tj
+1 0 0 1 46 566 Tm () Tj
+1 0 0 1 46 552 Tm (Os produtos foram codificados com 3 bits no sinal `tipo_do_salgado`.) Tj
+1 0 0 1 46 538 Tm () Tj
+1 0 0 1 46 524 Tm (| Codigo | Produto | Preco real | Preco interno |) Tj
+1 0 0 1 46 510 Tm (|---|---|---:|---:|) Tj
+1 0 0 1 46 496 Tm (| 000 | Batata frita grande | R$ 2,50 | 10 |) Tj
+1 0 0 1 46 482 Tm (| 001 | Batata frita media | R$ 1,50 | 6 |) Tj
+1 0 0 1 46 468 Tm (| 010 | Batata frita pequena | R$ 0,75 | 3 |) Tj
+1 0 0 1 46 454 Tm (| 011 | Tortilha grande | R$ 3,50 | 14 |) Tj
+1 0 0 1 46 440 Tm (| 100 | Tortilha pequena | R$ 2,00 | 8 |) Tj
+1 0 0 1 46 426 Tm () Tj
+1 0 0 1 46 412 Tm (Os codigos `101`, `110` e `111` nao sao usados e resultam em preco zero.) Tj
+1 0 0 1 46 398 Tm () Tj
+1 0 0 1 46 384 Tm (3. Moedas) Tj
+1 0 0 1 46 370 Tm () Tj
+1 0 0 1 46 356 Tm (As moedas sao codificadas com 2 bits no sinal `moeda_in`.) Tj
+1 0 0 1 46 342 Tm () Tj
+1 0 0 1 46 328 Tm (| Codigo | Moeda | Valor interno |) Tj
+1 0 0 1 46 314 Tm (|---|---|---:|) Tj
+1 0 0 1 46 300 Tm (| 00 | Nenhuma moeda | 0 |) Tj
+1 0 0 1 46 286 Tm (| 01 | R$ 0,25 | 1 |) Tj
+1 0 0 1 46 272 Tm (| 10 | R$ 0,50 | 2 |) Tj
+1 0 0 1 46 258 Tm (| 11 | R$ 1,00 | 4 |) Tj
+1 0 0 1 46 244 Tm () Tj
+1 0 0 1 46 230 Tm (O sinal `moeda_valida` indica se a moeda deve ser aceita. Quando `moeda_valida = 0`, a) Tj
+1 0 0 1 46 216 Tm (maquina nao soma a moeda e ativa a saida `moeda_rejeitada`.) Tj
+1 0 0 1 46 202 Tm () Tj
+1 0 0 1 46 188 Tm (4. Estoque) Tj
+1 0 0 1 46 174 Tm () Tj
+1 0 0 1 46 160 Tm (O estoque usa 5 bits, um bit para cada produto.) Tj
+1 0 0 1 46 146 Tm () Tj
+1 0 0 1 46 132 Tm (| Bit | Produto |) Tj
+1 0 0 1 46 118 Tm (|---|---|) Tj
+1 0 0 1 46 104 Tm (| estoque\(0\) | Batata frita grande |) Tj
+1 0 0 1 46 90 Tm (| estoque\(1\) | Batata frita media |) Tj
+1 0 0 1 46 76 Tm (| estoque\(2\) | Batata frita pequena |) Tj
+1 0 0 1 46 62 Tm (| estoque\(3\) | Tortilha grande |) Tj
+/F1 8 Tf
+1 0 0 1 46 30 Tm (Pagina 1 de 6) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3758 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 46 790 Tm (| estoque\(4\) | Tortilha pequena |) Tj
+1 0 0 1 46 776 Tm () Tj
+1 0 0 1 46 762 Tm (Valor `1` significa que ha estoque. Valor `0` significa que o produto esta indisponivel.) Tj
+1 0 0 1 46 748 Tm () Tj
+1 0 0 1 46 734 Tm (5. Arquivos do projeto) Tj
+1 0 0 1 46 720 Tm () Tj
+1 0 0 1 46 706 Tm (O projeto foi dividido em modulos pequenos para facilitar teste, manutencao e apresentacao.) Tj
+1 0 0 1 46 692 Tm () Tj
+1 0 0 1 46 678 Tm (| Arquivo | Funcao |) Tj
+1 0 0 1 46 664 Tm (|---|---|) Tj
+1 0 0 1 46 650 Tm (| `seletor_preco.vhd` | Converte o tipo do salgado no preco interno |) Tj
+1 0 0 1 46 636 Tm (| `verificador_estoque.vhd` | Verifica se o produto escolhido esta disponivel |) Tj
+1 0 0 1 46 622 Tm (| `somador_moedas.vhd` | Soma moedas validas e limpa a soma quando necessario |) Tj
+1 0 0 1 46 608 Tm (| `comparador_pagamento.vhd` | Compara soma e preco e calcula o troco |) Tj
+1 0 0 1 46 594 Tm (| `conversor_display.vhd` | Converte a soma interna em digitos decimais para os displays |) Tj
+1 0 0 1 46 580 Tm (| `decoder_7seg.vhd` | Converte digitos em sinais para display de 7 segmentos |) Tj
+1 0 0 1 46 566 Tm (| `controle.vhd` | Implementa a maquina de estados |) Tj
+1 0 0 1 46 552 Tm (| `top_level.vhd` | Integra todos os modulos principais |) Tj
+1 0 0 1 46 538 Tm (| `debounce_entrada.vhd` | Sincroniza e filtra entradas vindas de botoes/chaves |) Tj
+1 0 0 1 46 524 Tm (| `de1_top.vhd` | Adapta o projeto aos nomes e niveis logicos da placa DE1 |) Tj
+1 0 0 1 46 510 Tm (| `tb_top_level.vhd` | Testbench para simulacao funcional |) Tj
+1 0 0 1 46 496 Tm () Tj
+1 0 0 1 46 482 Tm (6. Funcionamento da maquina de estados) Tj
+1 0 0 1 46 468 Tm () Tj
+1 0 0 1 46 454 Tm (A unidade de controle foi implementada no arquivo `controle.vhd`. Os estados internos) Tj
+1 0 0 1 46 440 Tm (receberam prefixo `ST_` para evitar conflito de nomes com saidas do circuito, ja que VHDL) Tj
+1 0 0 1 46 426 Tm (nao diferencia maiusculas e minusculas.) Tj
+1 0 0 1 46 412 Tm () Tj
+1 0 0 1 46 398 Tm (Estados usados:) Tj
+1 0 0 1 46 384 Tm () Tj
+1 0 0 1 46 370 Tm (* `ST_INICIO`: estado inicial, limpa a soma.) Tj
+1 0 0 1 46 356 Tm (* `ST_ESCOLHA`: espera o usuario escolher um produto.) Tj
+1 0 0 1 46 342 Tm (* `ST_VERIFICA_ESTOQUE`: verifica o bit de estoque correspondente ao produto.) Tj
+1 0 0 1 46 328 Tm (* `ST_SEM_ESTOQUE`: ativa aviso de falta de estoque e volta para escolha.) Tj
+1 0 0 1 46 314 Tm (* `ST_RECEBE_MOEDAS`: habilita a soma das moedas.) Tj
+1 0 0 1 46 300 Tm (* `ST_DEVOLVE_MOEDAS`: devolve moedas e limpa a soma quando ha desistencia.) Tj
+1 0 0 1 46 286 Tm (* `ST_LIBERA_SALGADO`: libera o produto comprado.) Tj
+1 0 0 1 46 272 Tm (* `ST_LIBERA_TROCO`: libera troco quando a soma passa do preco.) Tj
+1 0 0 1 46 258 Tm (* `ST_FINALIZA`: limpa a soma e prepara nova compra.) Tj
+1 0 0 1 46 244 Tm () Tj
+1 0 0 1 46 230 Tm (Fluxo resumido:) Tj
+1 0 0 1 46 216 Tm () Tj
+1 0 0 1 46 202 Tm (1. Ao resetar, a maquina vai para `ST_INICIO`.) Tj
+1 0 0 1 46 188 Tm (2. Depois vai para `ST_ESCOLHA`.) Tj
+1 0 0 1 46 174 Tm (3. Quando `produto_selecionado = 1`, verifica o estoque.) Tj
+1 0 0 1 46 160 Tm (4. Se nao houver estoque, ativa `aviso_sem_estoque`.) Tj
+1 0 0 1 46 146 Tm (5. Se houver estoque, entra no estado de recebimento de moedas.) Tj
+1 0 0 1 46 132 Tm (6. Enquanto a soma for menor que o preco, continua recebendo moedas.) Tj
+1 0 0 1 46 118 Tm (7. Se o usuario desistir, ativa `libera_todas_as_moedas` e limpa a soma.) Tj
+1 0 0 1 46 104 Tm (8. Se a soma for suficiente, ativa `libera_salgado`.) Tj
+1 0 0 1 46 90 Tm (9. Se a soma for maior que o preco, ativa tambem `libera_troco`.) Tj
+1 0 0 1 46 76 Tm (10. Ao final, limpa a soma e volta para a escolha.) Tj
+1 0 0 1 46 62 Tm () Tj
+/F1 8 Tf
+1 0 0 1 46 30 Tm (Pagina 2 de 6) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3302 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 46 790 Tm (7. Calculo do troco) Tj
+1 0 0 1 46 776 Tm () Tj
+1 0 0 1 46 762 Tm (O arquivo `comparador_pagamento.vhd` compara a soma acumulada com o preco. Alem dos sinais) Tj
+1 0 0 1 46 748 Tm (de comparacao, ele gera `valor_troco`.) Tj
+1 0 0 1 46 734 Tm () Tj
+1 0 0 1 46 720 Tm (O troco tambem usa unidades internas de 25 centavos. Por exemplo:) Tj
+1 0 0 1 46 706 Tm () Tj
+1 0 0 1 46 692 Tm (* Se o preco for 10 unidades, o produto custa R$ 2,50.) Tj
+1 0 0 1 46 678 Tm (* Se o usuario pagar 12 unidades, ele pagou R$ 3,00.) Tj
+1 0 0 1 46 664 Tm (* O troco sera 2 unidades, ou seja, R$ 0,50.) Tj
+1 0 0 1 46 650 Tm () Tj
+1 0 0 1 46 636 Tm (Quando a soma nao e maior que o preco, `valor_troco` fica zerado.) Tj
+1 0 0 1 46 622 Tm () Tj
+1 0 0 1 46 608 Tm (8. Displays de 7 segmentos) Tj
+1 0 0 1 46 594 Tm () Tj
+1 0 0 1 46 580 Tm (O valor depositado e mostrado em tres displays. No VHDL, as portas receberam nomes) Tj
+1 0 0 1 46 566 Tm (descritivos:) Tj
+1 0 0 1 46 552 Tm () Tj
+1 0 0 1 46 538 Tm (* `display_unidade_reais`: parte inteira em reais, ligado fisicamente ao HEX2 da DE1.) Tj
+1 0 0 1 46 524 Tm (* `display_centavos_dezena`: dezena dos centavos, ligado fisicamente ao HEX1 da DE1.) Tj
+1 0 0 1 46 510 Tm (* `display_centavos_unidade`: unidade dos centavos, ligado fisicamente ao HEX0 da DE1.) Tj
+1 0 0 1 46 496 Tm () Tj
+1 0 0 1 46 482 Tm (Exemplos:) Tj
+1 0 0 1 46 468 Tm () Tj
+1 0 0 1 46 454 Tm (| Soma interna | Valor real | HEX2 | HEX1 | HEX0 |) Tj
+1 0 0 1 46 440 Tm (|---:|---:|---:|---:|---:|) Tj
+1 0 0 1 46 426 Tm (| 1 | R$ 0,25 | 0 | 2 | 5 |) Tj
+1 0 0 1 46 412 Tm (| 2 | R$ 0,50 | 0 | 5 | 0 |) Tj
+1 0 0 1 46 398 Tm (| 3 | R$ 0,75 | 0 | 7 | 5 |) Tj
+1 0 0 1 46 384 Tm (| 4 | R$ 1,00 | 1 | 0 | 0 |) Tj
+1 0 0 1 46 370 Tm (| 10 | R$ 2,50 | 2 | 5 | 0 |) Tj
+1 0 0 1 46 356 Tm () Tj
+1 0 0 1 46 342 Tm (Na DE1, os displays de 7 segmentos sao ativos em nivel baixo. Por isso o arquivo) Tj
+1 0 0 1 46 328 Tm (`de1_top.vhd` inverte as saidas vindas do decoder antes de ligar em `HEX0`, `HEX1` e `HEX2`.) Tj
+1 0 0 1 46 314 Tm () Tj
+1 0 0 1 46 300 Tm (9. Adaptacao para a placa DE1) Tj
+1 0 0 1 46 286 Tm () Tj
+1 0 0 1 46 272 Tm (O arquivo `de1_top.vhd` foi criado para facilitar o uso na placa. Ele usa nomes iguais aos) Tj
+1 0 0 1 46 258 Tm (do manual da DE1:) Tj
+1 0 0 1 46 244 Tm () Tj
+1 0 0 1 46 230 Tm (* `CLOCK_50`: clock de 50 MHz.) Tj
+1 0 0 1 46 216 Tm (* `chaves[9..0]`: chaves deslizantes da placa, fisicamente ligadas aos SW da DE1.) Tj
+1 0 0 1 46 202 Tm (* `botoes[3..0]`: botoes da placa, fisicamente ligados aos KEY da DE1.) Tj
+1 0 0 1 46 188 Tm (* `LEDR[9..0]`: LEDs vermelhos.) Tj
+1 0 0 1 46 174 Tm (* `LEDG[7..0]`: LEDs verdes.) Tj
+1 0 0 1 46 160 Tm (* `display_centavos_unidade`, `display_centavos_dezena`, `display_unidade_reais`,) Tj
+1 0 0 1 46 146 Tm (  `display_desligado`: displays de 7 segmentos.) Tj
+1 0 0 1 46 132 Tm () Tj
+1 0 0 1 46 118 Tm (Os botoes da DE1 sao ativos em nivel baixo. Isso significa que, quando o botao esta solto, o) Tj
+1 0 0 1 46 104 Tm (valor e `1`; quando pressionado, o valor e `0`. O `de1_top.vhd` corrige isso usando `not) Tj
+1 0 0 1 46 90 Tm (botoes\(n\)` antes de enviar os sinais ao projeto principal.) Tj
+1 0 0 1 46 76 Tm () Tj
+1 0 0 1 46 62 Tm (10. Mapeamento de entradas na DE1) Tj
+/F1 8 Tf
+1 0 0 1 46 30 Tm (Pagina 3 de 6) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3111 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 46 790 Tm () Tj
+1 0 0 1 46 776 Tm (Uso proposto para testar o projeto na placa:) Tj
+1 0 0 1 46 762 Tm () Tj
+1 0 0 1 46 748 Tm (| Recurso da DE1 | Sinal do projeto | Funcao |) Tj
+1 0 0 1 46 734 Tm (|---|---|---|) Tj
+1 0 0 1 46 720 Tm (| `chaves[2..0]` | `tipo_do_salgado` | Escolha do produto |) Tj
+1 0 0 1 46 706 Tm (| `chaves[4..3]` | `moeda_in` | Codigo da moeda |) Tj
+1 0 0 1 46 692 Tm (| `chaves[9..5]` | `estoque` | Bits de estoque dos produtos |) Tj
+1 0 0 1 46 678 Tm (| `botoes[0]` | `reset` | Reinicia a maquina |) Tj
+1 0 0 1 46 664 Tm (| `botoes[1]` | `produto_selecionado` | Confirma produto |) Tj
+1 0 0 1 46 650 Tm (| `botoes[2]` | `moeda_valida` | Insere moeda valida |) Tj
+1 0 0 1 46 636 Tm (| `botoes[3]` | `desistir` | Cancela a compra |) Tj
+1 0 0 1 46 622 Tm () Tj
+1 0 0 1 46 608 Tm (Uso das saidas:) Tj
+1 0 0 1 46 594 Tm () Tj
+1 0 0 1 46 580 Tm (| Recurso da DE1 | Funcao |) Tj
+1 0 0 1 46 566 Tm (|---|---|) Tj
+1 0 0 1 46 552 Tm (| `display_unidade_reais` | Unidade em reais |) Tj
+1 0 0 1 46 538 Tm (| `display_centavos_dezena` | Dezena dos centavos |) Tj
+1 0 0 1 46 524 Tm (| `display_centavos_unidade` | Unidade dos centavos |) Tj
+1 0 0 1 46 510 Tm (| `LEDR[0]` | `libera_salgado` |) Tj
+1 0 0 1 46 496 Tm (| `LEDR[1]` | `libera_troco` |) Tj
+1 0 0 1 46 482 Tm (| `LEDR[2]` | `libera_todas_as_moedas` |) Tj
+1 0 0 1 46 468 Tm (| `LEDR[3]` | `limpa_soma` |) Tj
+1 0 0 1 46 454 Tm (| `LEDR[4]` | `aviso_sem_estoque` |) Tj
+1 0 0 1 46 440 Tm (| `LEDR[5]` | `moeda_rejeitada` |) Tj
+1 0 0 1 46 426 Tm (| `LEDR[9..6]` | Parte baixa do valor do troco |) Tj
+1 0 0 1 46 412 Tm (| `LEDG[5..0]` | Valor completo do troco |) Tj
+1 0 0 1 46 398 Tm () Tj
+1 0 0 1 46 384 Tm (11. Passo a passo no Quartus II) Tj
+1 0 0 1 46 370 Tm () Tj
+1 0 0 1 46 356 Tm (1. Abrir o Quartus II 13.0sp1.) Tj
+1 0 0 1 46 342 Tm (2. Criar um projeto novo em `File > New Project Wizard`.) Tj
+1 0 0 1 46 328 Tm (3. Escolher a pasta do projeto.) Tj
+1 0 0 1 46 314 Tm (4. Definir a entidade principal como `de1_top`.) Tj
+1 0 0 1 46 300 Tm (5. Escolher a familia `Cyclone II`.) Tj
+1 0 0 1 46 286 Tm (6. Escolher o dispositivo `EP2C20F484C7`.) Tj
+1 0 0 1 46 272 Tm (7. Adicionar os arquivos VHDL do projeto, exceto o testbench para sintese.) Tj
+1 0 0 1 46 258 Tm (8. Compilar em `Processing > Start Compilation`.) Tj
+1 0 0 1 46 244 Tm (9. Abrir `Assignments > Pin Planner`.) Tj
+1 0 0 1 46 230 Tm (10. Atribuir os pinos da DE1 conforme o manual.) Tj
+1 0 0 1 46 216 Tm (11. Usar o padrao eletrico `3.3-V LVTTL`.) Tj
+1 0 0 1 46 202 Tm (12. Compilar novamente.) Tj
+1 0 0 1 46 188 Tm (13. Abrir `Tools > Programmer`.) Tj
+1 0 0 1 46 174 Tm (14. Selecionar `USB-Blaster` em `Hardware Setup`.) Tj
+1 0 0 1 46 160 Tm (15. Adicionar o arquivo `.sof` gerado na pasta `output_files`.) Tj
+1 0 0 1 46 146 Tm (16. Marcar `Program/Configure`.) Tj
+1 0 0 1 46 132 Tm (17. Clicar em `Start` para gravar na FPGA.) Tj
+1 0 0 1 46 118 Tm () Tj
+1 0 0 1 46 104 Tm (12. Teste funcional sugerido na placa) Tj
+1 0 0 1 46 90 Tm () Tj
+1 0 0 1 46 76 Tm (Teste de compra exata:) Tj
+1 0 0 1 46 62 Tm () Tj
+/F1 8 Tf
+1 0 0 1 46 30 Tm (Pagina 4 de 6) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 3096 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 46 790 Tm (1. Pressionar `botoes[0]` para reset.) Tj
+1 0 0 1 46 776 Tm (2. Colocar `chaves[9..5] = 11111` para indicar que todos os produtos tem estoque.) Tj
+1 0 0 1 46 762 Tm (3. Colocar `chaves[2..0] = 001` para escolher batata frita media, preco R$ 1,50.) Tj
+1 0 0 1 46 748 Tm (4. Pressionar `botoes[1]` para confirmar o produto.) Tj
+1 0 0 1 46 734 Tm (5. Colocar `chaves[4..3] = 11`, moeda de R$ 1,00.) Tj
+1 0 0 1 46 720 Tm (6. Pressionar `botoes[2]` para inserir a moeda.) Tj
+1 0 0 1 46 706 Tm (7. Colocar `chaves[4..3] = 10`, moeda de R$ 0,50.) Tj
+1 0 0 1 46 692 Tm (8. Pressionar `botoes[2]` novamente.) Tj
+1 0 0 1 46 678 Tm (9. O display deve mostrar `1.50`.) Tj
+1 0 0 1 46 664 Tm (10. O LED de `libera_salgado` deve acender.) Tj
+1 0 0 1 46 650 Tm (11. O LED de `libera_troco` nao deve acender.) Tj
+1 0 0 1 46 636 Tm () Tj
+1 0 0 1 46 622 Tm (Teste com troco:) Tj
+1 0 0 1 46 608 Tm () Tj
+1 0 0 1 46 594 Tm (1. Pressionar `botoes[0]` para reset.) Tj
+1 0 0 1 46 580 Tm (2. Colocar `chaves[9..5] = 11111`.) Tj
+1 0 0 1 46 566 Tm (3. Colocar `chaves[2..0] = 000`, batata frita grande, preco R$ 2,50.) Tj
+1 0 0 1 46 552 Tm (4. Pressionar `botoes[1]`.) Tj
+1 0 0 1 46 538 Tm (5. Inserir tres moedas de R$ 1,00 usando `chaves[4..3] = 11` e `botoes[2]`.) Tj
+1 0 0 1 46 524 Tm (6. O valor pago sera R$ 3,00.) Tj
+1 0 0 1 46 510 Tm (7. O LED de `libera_salgado` deve acender.) Tj
+1 0 0 1 46 496 Tm (8. O LED de `libera_troco` deve acender.) Tj
+1 0 0 1 46 482 Tm (9. `valor_troco` deve indicar 2 unidades internas, equivalente a R$ 0,50.) Tj
+1 0 0 1 46 468 Tm () Tj
+1 0 0 1 46 454 Tm (Teste sem estoque:) Tj
+1 0 0 1 46 440 Tm () Tj
+1 0 0 1 46 426 Tm (1. Pressionar `botoes[0]` para reset.) Tj
+1 0 0 1 46 412 Tm (2. Colocar `chaves[2..0] = 000`.) Tj
+1 0 0 1 46 398 Tm (3. Colocar `chaves[5] = 0`, deixando sem estoque o produto de codigo `000`.) Tj
+1 0 0 1 46 384 Tm (4. Pressionar `botoes[1]`.) Tj
+1 0 0 1 46 370 Tm (5. O LED `aviso_sem_estoque` deve acender rapidamente.) Tj
+1 0 0 1 46 356 Tm () Tj
+1 0 0 1 46 342 Tm (Teste de desistencia:) Tj
+1 0 0 1 46 328 Tm () Tj
+1 0 0 1 46 314 Tm (1. Escolher um produto com estoque.) Tj
+1 0 0 1 46 300 Tm (2. Inserir uma moeda.) Tj
+1 0 0 1 46 286 Tm (3. Pressionar `botoes[3]`.) Tj
+1 0 0 1 46 272 Tm (4. O LED `libera_todas_as_moedas` deve acender.) Tj
+1 0 0 1 46 258 Tm (5. A soma deve ser limpa.) Tj
+1 0 0 1 46 244 Tm () Tj
+1 0 0 1 46 230 Tm (13. Simulacao) Tj
+1 0 0 1 46 216 Tm () Tj
+1 0 0 1 46 202 Tm (O arquivo `tb_top_level.vhd` e o testbench do projeto. Ele instancia o `top_level` com) Tj
+1 0 0 1 46 188 Tm (`DEBOUNCE_CONTAGEM => 2`, para a simulacao rodar rapido. O testbench verifica) Tj
+1 0 0 1 46 174 Tm (automaticamente:) Tj
+1 0 0 1 46 160 Tm () Tj
+1 0 0 1 46 146 Tm (* produto sem estoque;) Tj
+1 0 0 1 46 132 Tm (* moedas de R$ 0,25, R$ 0,50 e R$ 1,00;) Tj
+1 0 0 1 46 118 Tm (* exibicao dos centavos em dois digitos;) Tj
+1 0 0 1 46 104 Tm (* moeda invalida;) Tj
+1 0 0 1 46 90 Tm (* desistencia;) Tj
+1 0 0 1 46 76 Tm (* compra exata;) Tj
+1 0 0 1 46 62 Tm (* compra com troco;) Tj
+/F1 8 Tf
+1 0 0 1 46 30 Tm (Pagina 5 de 6) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 2814 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 46 790 Tm (* reset.) Tj
+1 0 0 1 46 776 Tm () Tj
+1 0 0 1 46 762 Tm (Ordem de compilacao recomendada no GHDL:) Tj
+1 0 0 1 46 748 Tm () Tj
+1 0 0 1 46 734 Tm (    ghdl -a --std=08 debounce_entrada.vhd) Tj
+1 0 0 1 46 720 Tm (    ghdl -a --std=08 seletor_preco.vhd) Tj
+1 0 0 1 46 706 Tm (    ghdl -a --std=08 verificador_estoque.vhd) Tj
+1 0 0 1 46 692 Tm (    ghdl -a --std=08 somador_moedas.vhd) Tj
+1 0 0 1 46 678 Tm (    ghdl -a --std=08 comparador_pagamento.vhd) Tj
+1 0 0 1 46 664 Tm (    ghdl -a --std=08 conversor_display.vhd) Tj
+1 0 0 1 46 650 Tm (    ghdl -a --std=08 decoder_7seg.vhd) Tj
+1 0 0 1 46 636 Tm (    ghdl -a --std=08 controle.vhd) Tj
+1 0 0 1 46 622 Tm (    ghdl -a --std=08 top_level.vhd) Tj
+1 0 0 1 46 608 Tm (    ghdl -a --std=08 tb_top_level.vhd) Tj
+1 0 0 1 46 594 Tm (    ghdl -e --std=08 tb_top_level) Tj
+1 0 0 1 46 580 Tm (    ghdl -r --std=08 tb_top_level --stop-time=10us) Tj
+1 0 0 1 46 566 Tm () Tj
+1 0 0 1 46 552 Tm (Se todos os testes passarem, o testbench imprime a mensagem:) Tj
+1 0 0 1 46 538 Tm () Tj
+1 0 0 1 46 524 Tm (    Todos os testes do top_level passaram) Tj
+1 0 0 1 46 510 Tm () Tj
+1 0 0 1 46 496 Tm (14. Observacoes importantes) Tj
+1 0 0 1 46 482 Tm () Tj
+1 0 0 1 46 468 Tm (1. Nao compilar os arquivos antigos `design.vhdl` e `verificador_estoque.vhdl`, pois eles) Tj
+1 0 0 1 46 454 Tm (podem duplicar entidades ja existentes.) Tj
+1 0 0 1 46 440 Tm (2. Para gravar na placa, usar `de1_top` como top-level entity.) Tj
+1 0 0 1 46 426 Tm (3. Para simulacao, usar `tb_top_level`.) Tj
+1 0 0 1 46 412 Tm (4. Os displays da DE1 sao ativos em nivel baixo; a inversao ja foi tratada em `de1_top.vhd`.) Tj
+1 0 0 1 46 398 Tm (5. Os botoes fisicos da DE1 sao ativos em nivel baixo; a inversao ja foi tratada em) Tj
+1 0 0 1 46 384 Tm (`de1_top.vhd`.) Tj
+1 0 0 1 46 370 Tm (6. As chaves fisicas da DE1 sao usadas como entradas de nivel.) Tj
+1 0 0 1 46 356 Tm (7. O projeto usa debounce para reduzir problemas praticos ao pressionar botoes.) Tj
+1 0 0 1 46 342 Tm () Tj
+1 0 0 1 46 328 Tm (15. Conclusao) Tj
+1 0 0 1 46 314 Tm () Tj
+1 0 0 1 46 300 Tm (O projeto implementa a maquina de vender salgados conforme a especificacao: seleciona) Tj
+1 0 0 1 46 286 Tm (produto, verifica estoque, recebe moedas, rejeita entradas invalidas, soma o valor) Tj
+1 0 0 1 46 272 Tm (depositado, exibe o total em displays, permite desistencia, libera o produto e sinaliza) Tj
+1 0 0 1 46 258 Tm (troco quando necessario.) Tj
+1 0 0 1 46 244 Tm () Tj
+1 0 0 1 46 230 Tm (A divisao em modulos torna o circuito mais facil de explicar e testar. O arquivo) Tj
+1 0 0 1 46 216 Tm (`de1_top.vhd` permite levar o projeto para a placa DE1 com menos risco de erro, pois adapta) Tj
+1 0 0 1 46 202 Tm (os sinais do projeto aos recursos fisicos da placa.) Tj
+/F1 8 Tf
+1 0 0 1 46 30 Tm (Pagina 6 de 6) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 14 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000154 00000 n 
+0000000251 00000 n 
+0000003318 00000 n 
+0000003444 00000 n 
+0000007253 00000 n 
+0000007379 00000 n 
+0000010732 00000 n 
+0000010858 00000 n 
+0000014021 00000 n 
+0000014149 00000 n 
+0000017297 00000 n 
+0000017425 00000 n 
+0000020291 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+20419
+%%EOF

@@ -1,0 +1,24 @@
+# Quartus generated/build files
+db/
+incremental_db/
+output_files/
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.sof
+*.pof
+*.cdf
+
+# Quartus workspace/local state
+*.qws
+
+# Temporary/backup files
+*.bak
+top_level_description.txt
+summary.pdf
+
+# Old exploratory Quartus revision kept out to avoid confusing the final project
+ProjetoVHDL.qsf
