@@ -1,0 +1,104 @@
+# Projeto limpo para a placa Altera DE1
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C20F484C7
+set_global_assignment -name TOP_LEVEL_ENTITY maquina_vendas_de1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY saida_quartus
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+
+# Fontes na ordem didatica de compilacao
+set_global_assignment -name VHDL_FILE codigo_fonte/01_filtro_debounce.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/02_seletor_preco_produto.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/03_verificador_estoque_produto.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/04_acumulador_moedas.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/05_comparador_pagamento_preco.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/06_controle_maquina_estados.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/07_conversor_valor_display.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/08_decodificador_7_segmentos.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/09_sistema_maquina_vendas.vhd
+set_global_assignment -name VHDL_FILE codigo_fonte/10_maquina_vendas_de1.vhd
+set_global_assignment -name SDC_FILE restricoes_tempo.sdc
+
+# Clock de 50 MHz
+set_location_assignment PIN_L1 -to CLOCK_50
+
+# Chaves SW0 a SW9
+set_location_assignment PIN_L22 -to chaves[0]
+set_location_assignment PIN_L21 -to chaves[1]
+set_location_assignment PIN_M22 -to chaves[2]
+set_location_assignment PIN_V12 -to chaves[3]
+set_location_assignment PIN_W12 -to chaves[4]
+set_location_assignment PIN_U12 -to chaves[5]
+set_location_assignment PIN_U11 -to chaves[6]
+set_location_assignment PIN_M2 -to chaves[7]
+set_location_assignment PIN_M1 -to chaves[8]
+set_location_assignment PIN_L2 -to chaves[9]
+
+# Botoes KEY0 a KEY3, ativos em nivel baixo
+set_location_assignment PIN_R22 -to botoes[0]
+set_location_assignment PIN_R21 -to botoes[1]
+set_location_assignment PIN_T22 -to botoes[2]
+set_location_assignment PIN_T21 -to botoes[3]
+
+# LEDs vermelhos
+set_location_assignment PIN_R20 -to LEDR[0]
+set_location_assignment PIN_R19 -to LEDR[1]
+set_location_assignment PIN_U19 -to LEDR[2]
+set_location_assignment PIN_Y19 -to LEDR[3]
+set_location_assignment PIN_T18 -to LEDR[4]
+set_location_assignment PIN_V19 -to LEDR[5]
+set_location_assignment PIN_Y18 -to LEDR[6]
+set_location_assignment PIN_U18 -to LEDR[7]
+set_location_assignment PIN_R18 -to LEDR[8]
+set_location_assignment PIN_R17 -to LEDR[9]
+
+# LEDs verdes
+set_location_assignment PIN_U22 -to LEDG[0]
+set_location_assignment PIN_U21 -to LEDG[1]
+set_location_assignment PIN_V22 -to LEDG[2]
+set_location_assignment PIN_V21 -to LEDG[3]
+set_location_assignment PIN_W22 -to LEDG[4]
+set_location_assignment PIN_W21 -to LEDG[5]
+set_location_assignment PIN_Y22 -to LEDG[6]
+set_location_assignment PIN_Y21 -to LEDG[7]
+
+# HEX0: unidade dos centavos
+set_location_assignment PIN_J2 -to display_centavos_unidade[0]
+set_location_assignment PIN_J1 -to display_centavos_unidade[1]
+set_location_assignment PIN_H2 -to display_centavos_unidade[2]
+set_location_assignment PIN_H1 -to display_centavos_unidade[3]
+set_location_assignment PIN_F2 -to display_centavos_unidade[4]
+set_location_assignment PIN_F1 -to display_centavos_unidade[5]
+set_location_assignment PIN_E2 -to display_centavos_unidade[6]
+
+# HEX1: dezena dos centavos
+set_location_assignment PIN_E1 -to display_centavos_dezena[0]
+set_location_assignment PIN_H6 -to display_centavos_dezena[1]
+set_location_assignment PIN_H5 -to display_centavos_dezena[2]
+set_location_assignment PIN_H4 -to display_centavos_dezena[3]
+set_location_assignment PIN_G3 -to display_centavos_dezena[4]
+set_location_assignment PIN_D2 -to display_centavos_dezena[5]
+set_location_assignment PIN_D1 -to display_centavos_dezena[6]
+
+# HEX2: unidade de reais
+set_location_assignment PIN_G5 -to display_unidade_reais[0]
+set_location_assignment PIN_G6 -to display_unidade_reais[1]
+set_location_assignment PIN_C2 -to display_unidade_reais[2]
+set_location_assignment PIN_C1 -to display_unidade_reais[3]
+set_location_assignment PIN_E3 -to display_unidade_reais[4]
+set_location_assignment PIN_E4 -to display_unidade_reais[5]
+set_location_assignment PIN_D3 -to display_unidade_reais[6]
+
+# HEX3 permanece desligado
+set_location_assignment PIN_F4 -to display_desligado[0]
+set_location_assignment PIN_D5 -to display_desligado[1]
+set_location_assignment PIN_D6 -to display_desligado[2]
+set_location_assignment PIN_J4 -to display_desligado[3]
+set_location_assignment PIN_L8 -to display_desligado[4]
+set_location_assignment PIN_F3 -to display_desligado[5]
+set_location_assignment PIN_D4 -to display_desligado[6]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
