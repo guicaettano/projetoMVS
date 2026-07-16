@@ -1,0 +1,16 @@
+# Arquivos gerados pelo Quartus
+db/
+incremental_db/
+saida_quartus/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.sof
+*.pof
+
+# Biblioteca temporaria do ModelSim
+testes/.modelsim_work/
